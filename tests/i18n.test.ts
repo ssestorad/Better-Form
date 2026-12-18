@@ -130,6 +130,7 @@ describe("registr jazyků", () => {
 		for (const language of LANGUAGES) expect(LANGUAGE_LABELS[language]).toBeTruthy();
 		expect(initialLanguage("cs")).toBe("cs");
 		expect(initialLanguage("cs-CZ")).toBe("cs");
+		expect(initialLanguage("it-IT")).toBe("it");
 		expect(initialLanguage("de")).toBe("en");
 		expect(initialLanguage(null)).toBe("en");
 	});
@@ -192,6 +193,28 @@ describe("zdrojový jazyk", () => {
 		expect(formatCzechDate("2026-09-30")).toBe("středa 30. 9. 2026");
 		expect(formatCzechDate("2026-09-30", false)).toBe("30. 9. 2026");
 		expect(formatShortDate("2026-09-30")).toBe("st 30. 9.");
+	});
+
+	it("Italian labels, plural forms and program days round-trip", () => {
+		setLanguage("it");
+		expect(t("From a template")).toBe("Da un modello");
+		expect(t("Back")).toBe("Schiena");
+		expect(t(inContext("figure", "back"))).toBe("Vista posteriore");
+		expect(t("Calf")).toBe("Polpaccio");
+		expect(t("Calves")).toBe("Polpacci");
+		expect(t("Abs")).toBe("Addominali");
+		expect(t("Traps")).toBe("Trapezi");
+		expect(t("Quads")).toBe("Quadricipiti");
+		expect(t("Hamstrings")).toBe("Ischiocrurali");
+		expect(parseDays("mercoledì, ven")).toEqual(["wed", "fri"]);
+		expect(parseDays("ogni giorno")).toEqual([...WEEKDAYS]);
+		expect(parseDays("Wednesday, Friday")).toEqual(["wed", "fri"]);
+		expect(parseDays("středa, pátek")).toEqual(["wed", "fri"]);
+		expect(tn(1, ["{n} rep", "{n} reps"])).toBe("1 ripetizione");
+		expect(tn(2, ["{n} rep", "{n} reps"])).toBe("2 ripetizioni");
+		expect(formatNumber(17.5)).toBe("17,5");
+		expect(parseDays(describeDays(["wed", "fri"]))).toEqual(["wed", "fri"]);
+		expect(parseDays(describeDays([...WEEKDAYS]))).toEqual([...WEEKDAYS]);
 	});
 
 	it("t, tn, kontext a translated přepínají jazyk", () => {

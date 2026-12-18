@@ -7,7 +7,7 @@
 	import BasisTag from "../components/BasisTag.svelte";
 	import { EQUIPMENT_LABELS, MUSCLE_LABELS } from "../../model/constants";
 	import type { ExerciseNote } from "../../model/types";
-	import { bulletLines } from "../../seed/lookup";
+	import { bulletLines, visibleExerciseAliases } from "../../seed/lookup";
 	import { topicsForExercise } from "../../seed/research";
 	import ResearchCard from "../components/ResearchCard.svelte";
 	import MuscleFigure from "../body/MuscleFigure.svelte";
@@ -35,6 +35,7 @@
 	const metricUnit = $derived(history?.metric === "oneRm" ? " kg" : history?.metric === "sec" ? " s" : "");
 	const metricValue = (value: number) => formatNumber(value, history?.metric === "oneRm" ? 1 : 0);
 
+	const aliases = $derived(visibleExerciseAliases(exercise));
 	const how = $derived(bulletLines(exercise.technique));
 	const mistakes = $derived(bulletLines(exercise.mistakes));
 	/** Kde najít ilustrace zapojených svalů (praxe, ne zdroj dat cviku). */
@@ -52,7 +53,7 @@
 		<h3>{exercise.name}</h3>
 		<div class="bf-exercise-meta">
 			<span class="bf-tag">{CATEGORY_LABELS[exercise.category]}</span>
-			{#if exercise.aliases.length > 0}<span class="bf-muted">{t("also: {v}", { v: exercise.aliases.join(", ") })}</span>{/if}
+			{#if aliases.length > 0}<span class="bf-muted">{t("also: {v}", { v: aliases.join(", ") })}</span>{/if}
 		</div>
 	</header>
 

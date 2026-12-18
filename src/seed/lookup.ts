@@ -1,10 +1,9 @@
-// Dohledání vestavěných textů ke cviku. Poznámka cviku má vždy přednost;
-// vestavěný text se použije jen tam, kde v poznámce chybí. Bez Obsidianu.
+// Vestavěné texty cviku pro zobrazení a doplnění poznámky. Bez Obsidianu.
 
 import type { ExerciseNote } from "../model/types";
-import { getLanguage } from "../i18n";
+import { getLanguage, LANGUAGES } from "../i18n";
 import { builtinExerciseIn } from "./exercises";
-import { exerciseId } from "./localize";
+import { contentOf, exerciseId } from "./localize";
 
 const TEXT_FIELDS = ["description", "technique", "mistakes"] as const;
 export type ExerciseTextField = (typeof TEXT_FIELDS)[number];
@@ -27,10 +26,49 @@ export function missingTexts(note: ExerciseNote): Partial<Record<ExerciseTextFie
 	return missing;
 }
 
-/** Cvik pro zobrazení: texty a vybavení z poznámky, chybějící doplněné z vestavěné knihovny. */
+/** Pro zobrazení lokalizuje standardní texty a zachová vlastní úpravy. */
 export function withBuiltinTexts(note: ExerciseNote): ExerciseNote {
-	const equipment = note.equipment ?? builtinExercise(note.name)?.equipment;
-	return { ...note, ...missingTexts(note), ...(equipment ? { equipment } : {}) };
+	const id = exerciseId(note.name);
+	if (id === undefined) return note;
+	const target = builtinExerciseIn(id, getLanguage());
+	if (!target) return note;
+	const versions = LANGUAGES.map((language) => builtinExerciseIn(id, language));
+	const shown = { ...note };
+	for (const field of TEXT_FIELDS) {
+		const value = target[field];
+		if (value !== undefined && (note[field] === undefined || versions.some((version) => version?.[field] === note[field]))) {
+			shown[field] = value;
+		}
+	}
+	if (!shown.equipment && target.equipment) shown.equipment = target.equipment;
+	return shown;
+}
+
+/** Alternativní názvy pro detail. Vyhledávání dál používá všechny aliasy poznámky. */
+export function visibleExerciseAliases(note: ExerciseNote): string[] {
+	const id = exerciseId(note.name);
+	if (id === undefined) return note.aliases;
+	const language = getLanguage();
+	const namesIn = (locale: typeof language) => {
+		const builtin = builtinExerciseIn(id, locale);
+		const local = contentOf(locale)?.exercises[id];
+		return [builtin?.name, ...(local?.aliases ?? [])].filter((name): name is string => !!name);
+	};
+	const key = (name: string) => name.trim().toLowerCase();
+	const spelling = (name: string) => key(name).replace(/[\s-]+/g, "");
+	const known = new Set(LANGUAGES.flatMap(namesIn).map(key));
+	const spellings = new Set(LANGUAGES.flatMap((locale) => namesIn(locale).slice(0, 1)).map(spelling));
+	const candidates = [...namesIn(language), ...note.aliases.filter((alias) =>
+		!known.has(key(alias)) || (spellings.has(spelling(alias)) &&
+			namesIn(language).slice(0, 1).some((name) => spelling(name) === spelling(alias))),
+	)];
+	const seen = new Set([key(note.name)]);
+	return candidates.filter((name) => {
+		const lowered = key(name);
+		if (seen.has(lowered)) return false;
+		seen.add(lowered);
+		return true;
+	});
 }
 
 /** Odrážkový text („- a\n- b“) → řádky. */

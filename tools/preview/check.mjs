@@ -25,6 +25,8 @@ execFileSync(process.execPath, [path.join(here, "build.mjs")], { stdio: "ignore"
 
 // [pohled, šířka, řádek se souhrnem, který musí ve výpisu být]
 const runs = [
+	["modal", 340, /^OK library modal$/],
+	["modal", 700, /^OK library modal$/],
 	["tabs", 340, /^TABS \d+$/],
 	["tabs", 700, /^TABS \d+$/],
 	["forms", 340, /^FORMS (\d+)\/\1 problems=0$/],
@@ -36,7 +38,7 @@ const runs = [
 const fine = /^(OK |TABS |FORMS .* problems=0$|BEFORE |PROBE .* visible=true$)/;
 
 let failed = 0;
-for (const lang of ["en", "cs"]) {
+for (const lang of ["en", "cs", "it"]) {
 	for (const [view, width, summary] of runs) {
 		const url = `${pathToFileURL(path.join(dist, `index${width}.html`)).href}?view=${view}&lang=${lang}`;
 		// Vlastní profil pro každý běh – zamčený profil z předchozího běhu by vrátil prázdnou stránku.
