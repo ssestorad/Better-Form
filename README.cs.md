@@ -54,7 +54,7 @@ Plugin funguje v Obsidianu pro Android i iOS; na telefonu se panel obvykle otev�
 - **Úzký displej:** tabulky a formuláře se přeskládají, aby nic nepřetékalo – název na vlastním řádku, hodnoty pod ním.
 - **Klepnutí místo najetí myší:** kde počítač ukáže doplňující informaci po najetí myší (datum rekordu, podrobnosti řádku tabulky), na telefonu na ni klepni – text se ukáže jako hláška.
 - **Strava** se přihlašuje vložením kódu místo místního serveru, který používá počítač; nastavení tě tím provede. Garmin Connect, Runna i importy ze souboru fungují stejně jako na počítači.
-- **Rychlé odkazy:** Nastavení → Better Form → Rychlé odkazy pro telefon nabízí hotové odkazy `obsidian://better-form?…` (check-in, zápis tréninku nebo šablony, přičtení do denního počítadla, synchronizace) pro zástupce na ploše nebo Zkratky v iOS. Příkazy jdou dát i do mobilní lišty (nastavení Obsidianu → Lišta nástrojů).
+- **Rychlé odkazy:** Nastavení → Better Form → Rychlé odkazy pro telefon nabízí hotové odkazy `obsidian://better-form?…` (check-in, zápis tréninku nebo šablony, přičtení do denního počítadla, synchronizace) pro zástupce na ploše nebo Zkratky v iOS. Příkazy jdou dát i do mobilní lišty (nastavení Obsidianu → Lišta nástrojů). Zkratka pro check-in má tvar `obsidian://better-form?vault=Muj%20trezor&cmd=checkin`. Pokud už máte uloženou zkratku s `action=`, zkopírujte nový odkaz z nastavení Better Form a nahraďte původní URL.
 - **Když se obrazovka nedá zobrazit,** uvidíš místo prázdné plochy rámeček s textem chyby – pošli ho autorovi ([issue na GitHubu](https://github.com/ssestorad/Better-Form/issues)), přesně z něj pozná, co selhalo.
 
 ## Co najdeš v sekcích

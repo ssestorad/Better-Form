@@ -54,7 +54,7 @@ The plugin works on Obsidian for Android and iOS; on a phone the panel usually o
 - **Narrow screen:** tables and forms rearrange so nothing overflows – names on their own line, values below.
 - **Tap instead of hover:** where the desktop shows extra information when you hover over something (a record's date, a table row's details), tap it on the phone – the text appears as a notice.
 - **Strava** signs in by pasting a code instead of the local server the desktop uses; the settings walk you through it. Garmin Connect, Runna and imports from a file work the same as on desktop.
-- **Quick links:** Settings → Better Form → Quick links for your phone has ready-made `obsidian://better-form?…` links (check-in, log a workout or a template, add to a daily counter, sync) for a home-screen shortcut or iOS Shortcuts. Commands can also go into the mobile toolbar (Obsidian settings → Toolbar).
+- **Quick links:** Settings → Better Form → Quick links for your phone has ready-made `obsidian://better-form?…` links (check-in, log a workout or a template, add to a daily counter, sync) for a home-screen shortcut or iOS Shortcuts. Commands can also go into the mobile toolbar (Obsidian settings → Toolbar). A check-in shortcut uses `obsidian://better-form?vault=My%20Vault&cmd=checkin`. If you already saved a shortcut with `action=`, copy the updated link from Better Form’s settings and replace the old URL.
 - **If a screen can't be displayed,** you'll see a box with the error text instead of an empty screen – send it to the author ([an issue on GitHub](https://github.com/ssestorad/Better-Form/issues)), it says exactly what failed.
 
 ## What's in each section

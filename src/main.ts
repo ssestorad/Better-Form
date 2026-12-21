@@ -108,7 +108,7 @@ export default class BetterFormPlugin extends Plugin {
 		registerCommands(this);
 		// Metriky dne do vlastní denní poznámky uživatele (volitelné) – po každé změně dat jen pro dnešek.
 		this.registerEvent(this.index.onUpdated(() => this.mirrorSoon()));
-		// Rychlé akce z odkazu obsidian://better-form?action=… (zástupce na ploše telefonu, Zkratky).
+		// Rychlé akce z odkazu obsidian://better-form?cmd=… (zástupce na ploše telefonu, Zkratky).
 		this.registerObsidianProtocolHandler(QUICK_ACTION_PROTOCOL, (params) => {
 			const action = parseQuickAction(params);
 			if (action) void runQuickAction(this, action);

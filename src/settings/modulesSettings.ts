@@ -55,12 +55,12 @@ export function quickLinksPage(host: SettingsHost): SettingGroupItem {
 	// Příklad počítadla s programem z vaultu (název je v jazyce vaultu), jinak anglický název vestavěného.
 	const counterProgram = host.plugin.index.all("program").find((p) => p.note.items.some((i) => i.target.kind === "daily_total"))?.note.name ?? "100 push-ups a day";
 	const rows: { name: string; desc: string; url: string }[] = [
-		{ name: t("Morning check-in"), desc: t("Opens the check-in for today."), url: link("action=checkin") },
-		{ name: t("Log workout"), desc: t("Opens an empty workout form."), url: link("action=log") },
-		...(firstTemplate ? [{ name: t("Log workout from a template"), desc: t("Change the template name at the end of the link."), url: link(`action=log&template=${encodeURIComponent(firstTemplate)}`) }] : []),
-		{ name: t("Weekly plan"), desc: t("Opens the panel on the Plan tab (other tabs: today, log, overview, body…)."), url: link("action=tab&tab=plan") },
-		{ name: t("Add to a daily counter"), desc: t("Adds reps to a program's daily counter, e.g. 20 push-ups – change the program name and number."), url: link(`action=counter&program=${encodeURIComponent(counterProgram)}&reps=20`) },
-		{ name: t("Sync Garmin"), desc: t("Also works with service=strava or service=runna."), url: link("action=sync&service=garmin") },
+		{ name: t("Morning check-in"), desc: t("Opens the check-in for today."), url: link("cmd=checkin") },
+		{ name: t("Log workout"), desc: t("Opens an empty workout form."), url: link("cmd=log") },
+		...(firstTemplate ? [{ name: t("Log workout from a template"), desc: t("Change the template name at the end of the link."), url: link(`cmd=log&template=${encodeURIComponent(firstTemplate)}`) }] : []),
+		{ name: t("Weekly plan"), desc: t("Opens the panel on the Plan tab (other tabs: today, log, overview, body…)."), url: link("cmd=tab&tab=plan") },
+		{ name: t("Add to a daily counter"), desc: t("Adds reps to a program's daily counter, e.g. 20 push-ups – change the program name and number."), url: link(`cmd=counter&program=${encodeURIComponent(counterProgram)}&reps=20`) },
+		{ name: t("Sync Garmin"), desc: t("Also works with service=strava or service=runna."), url: link("cmd=sync&service=garmin") },
 	];
 	return {
 		type: "page",
