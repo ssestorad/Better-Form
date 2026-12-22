@@ -47,7 +47,30 @@ export class Component {
 	load() {}
 	unload() {}
 }
-export class Modal {}
+export class Modal {
+	constructor(app) {
+		this.app = app;
+		this.modalEl = document.createElement("div");
+		this.modalEl.className = "modal";
+		this.modalEl.addClass = (...names) => this.modalEl.classList.add(...names);
+		this.titleEl = document.createElement("h2");
+		this.titleEl.setText = (text) => (this.titleEl.textContent = text);
+		this.contentEl = document.createElement("div");
+		this.contentEl.empty = () => this.contentEl.replaceChildren();
+		const close = document.createElement("button");
+		close.className = "modal-close-button";
+		close.onclick = () => this.close();
+		this.modalEl.append(close, this.titleEl, this.contentEl);
+	}
+	open() {
+		document.getElementById("root").prepend(this.modalEl);
+		this.onOpen();
+	}
+	close() {
+		this.onClose();
+		this.modalEl.remove();
+	}
+}
 export class Plugin {
 	register() {}
 	registerEvent() {}

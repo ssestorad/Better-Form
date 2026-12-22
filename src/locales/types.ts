@@ -32,6 +32,7 @@ export interface ExerciseLocale {
 
 export interface ProgramLocale {
 	name: string;
+	aliases?: string[];
 	/** Popis do těla poznámky programu (Markdown). */
 	description: string;
 }

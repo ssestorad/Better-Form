@@ -8,7 +8,7 @@
 - **Advice you can check.** Every recommendation and calculation shows its source and whether it rests on research, consensus or coaching practice – 953 verified sources, including 30 coaching and sports nutrition books.
 - **Training, recovery and nutrition in one place.** Gym, calisthenics, kettlebell, running, swimming and jump rope; readiness from sleep, HRV and training load; a suggested intake that never drops below your resting energy expenditure.
 
-> **Status:** version 0.7.0, in the community plugin directory, in development. It runs on desktop and mobile (iPhone and Android). Calculations are covered by automated tests, but only part of the features has been tried in Obsidian so far – see [Testing status](#testing-status). The interface is in English and Czech.
+> **Status:** version 0.7.0, in the community plugin directory, in development. It runs on desktop and mobile (iPhone and Android). Calculations are covered by automated tests, but only part of the features has been tried in Obsidian so far – see [Testing status](#testing-status). The interface is in English, Czech and Italian.
 
 ## Screenshots
 
@@ -214,7 +214,7 @@ Better Form/
 
 ## Language
 
-The interface is in English and Czech. On first run it follows Obsidian's language; change it under "Language" in the plugin settings. The interface, recommendations, generated blocks and the built-in library are translated; whatever you wrote stays as you wrote it. Folders and library note names in a new vault are always in English. Built-in exercises have their names in every language as aliases, so links and history keep working when you switch. The **Translate notes** button next to the language setting translates the built-in library and the generated texts in your notes – texts you edited stay as they are. Command names change after restarting Obsidian.
+The interface is in English, Czech and Italian. On first run it follows Obsidian's language; change it under "Language" in the plugin settings. The interface, recommendations, generated blocks and the built-in library are translated; whatever you wrote stays as you wrote it. Folders and library note names in a new vault are always in English. Built-in exercises have their names in every language as aliases, so links and history keep working when you switch. The exercise detail shows standard descriptions, technique and common mistakes in the selected language. It keeps customized fields as written and uses the note’s full alias list for search. The detail displays aliases relevant to the selected language, spelling variants and custom aliases. The **Translate notes** button next to the language setting translates the built-in library and the generated texts in your notes – texts you edited stay as they are. Command names change after restarting Obsidian.
 
 ## Disclaimer
 

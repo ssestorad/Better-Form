@@ -32,19 +32,19 @@ const fold = (text: string) =>
 		.replace(/\p{M}/gu, "");
 
 const DAY_WORDS: Record<string, Weekday> = {
-	po: "mon", pon: "mon", pondeli: "mon", mon: "mon", monday: "mon",
-	ut: "tue", ute: "tue", utery: "tue", tue: "tue", tuesday: "tue",
-	st: "wed", str: "wed", streda: "wed", wed: "wed", wednesday: "wed",
-	ct: "thu", ctv: "thu", ctvrtek: "thu", thu: "thu", thursday: "thu",
-	pa: "fri", pat: "fri", patek: "fri", fri: "fri", friday: "fri",
-	so: "sat", sob: "sat", sobota: "sat", sat: "sat", saturday: "sat",
-	ne: "sun", ned: "sun", nedele: "sun", sun: "sun", sunday: "sun",
+	po: "mon", pon: "mon", pondeli: "mon", mon: "mon", monday: "mon", lun: "mon", lunedi: "mon",
+	ut: "tue", ute: "tue", utery: "tue", tue: "tue", tuesday: "tue", mar: "tue", martedi: "tue",
+	st: "wed", str: "wed", streda: "wed", wed: "wed", wednesday: "wed", mer: "wed", mercoledi: "wed",
+	ct: "thu", ctv: "thu", ctvrtek: "thu", thu: "thu", thursday: "thu", gio: "thu", giovedi: "thu",
+	pa: "fri", pat: "fri", patek: "fri", fri: "fri", friday: "fri", ven: "fri", venerdi: "fri",
+	so: "sat", sob: "sat", sobota: "sat", sat: "sat", saturday: "sat", sab: "sat", sabato: "sat",
+	ne: "sun", ned: "sun", nedele: "sun", sun: "sun", sunday: "sun", dom: "sun", domenica: "sun",
 };
 
 /** Dny v textu („po, st a pá“, „Pondělí + čtvrtek“, „denně“); v pořadí týdne, bez duplicit. */
 export function parseDays(text: string): Weekday[] {
 	const folded = fold(text);
-	if (/\b(denne|kazdy den|daily|every day)\b/.test(folded)) return [...WEEKDAYS];
+	if (/\b(denne|kazdy den|daily|every day|ogni giorno)\b/.test(folded)) return [...WEEKDAYS];
 	const found = new Set<Weekday>();
 	for (const word of folded.split(/[^a-z]+/)) {
 		const day = DAY_WORDS[word];
@@ -173,17 +173,17 @@ function fromList(text: string, fallbackName: string): Pick<ProgramFileResult, "
 		if (meta && !BULLET.test(line)) {
 			const key = fold(meta[1] ?? "").trim();
 			const value = meta[2] ?? "";
-			if (/^(dny|days|kdy)$/.test(key)) {
+			if (/^(dny|days|kdy|giorni)$/.test(key)) {
 				const days = parseDays(value);
 				if (days.length > 0) programDays = days;
 				continue;
 			}
-			if (/^(tydnu|tydny|delka|weeks|trvani)$/.test(key)) {
+			if (/^(tydnu|tydny|delka|weeks|trvani|settimane|durata)$/.test(key)) {
 				const n = Number(value.match(/\d+/)?.[0]);
 				if (n > 0) weeks = n;
 				continue;
 			}
-			if (/^(nazev|name|program)$/.test(key)) {
+			if (/^(nazev|name|program|nome|programma)$/.test(key)) {
 				name = value.trim();
 				continue;
 			}

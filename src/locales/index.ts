@@ -3,8 +3,10 @@
 // přepínač v nastavení, volba podle jazyka Obsidianu i testy úplnosti se odvodí odsud.
 
 import { CS } from "./cs";
+import { IT } from "./it";
 import type { Locale } from "./types";
 
 export const LOCALES = {
 	cs: CS,
+	it: IT,
 } satisfies Record<string, Locale>;

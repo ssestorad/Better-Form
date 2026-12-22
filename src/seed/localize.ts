@@ -42,8 +42,10 @@ function localeNames(content: ContentLocale, kind: BuiltinKind, id: string): { n
 		}
 		case "ladder":
 			return { name: content.ladders[id], aliases: [] };
-		case "program":
-			return { name: content.programs[id]?.name, aliases: [] };
+		case "program": {
+			const entry = content.programs[id];
+			return { name: entry?.name, aliases: entry?.aliases ?? [] };
+		}
 		case "template":
 			return { name: content.templates[id], aliases: [] };
 	}

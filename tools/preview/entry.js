@@ -1,6 +1,6 @@
 // Náhled pro snímky do README: skutečné komponenty Plán a Rekordy s ukázkovými daty
-// (nikdy ne data uživatele). ?view=plan|records&lang=en|cs
-import { mount } from "svelte";
+// (nikdy ne data uživatele). ?view=plan|records&lang=en|cs|it
+import { mount, tick } from "svelte";
 import { writable } from "svelte/store";
 import { TFile } from "obsidian";
 import "../../src/styles.css";
@@ -51,7 +51,7 @@ import App from "../../src/ui/App.svelte";
 import { TABS } from "../../src/ui/tabs";
 
 const params = new URLSearchParams(location.search);
-const lang = params.get("lang") === "cs" ? "cs" : "en";
+const lang = ["cs", "it"].includes(params.get("lang")) ? params.get("lang") : "en";
 setLanguage(lang);
 const cs = lang === "cs";
 const today = toIsoDate(new Date());
@@ -202,7 +202,101 @@ function layoutProblems(box, name) {
 	return problems;
 }
 
+function previewPlugin() {
+	const files = entries.map((e) => e.file);
+	const vault = {
+		getMarkdownFiles: () => files,
+		getAbstractFileByPath: (path) => files.find((f) => f.path === path) ?? null,
+		read: async () => "",
+		cachedRead: async () => "",
+		on: () => ({}),
+	};
+	const fakeApp = {
+		vault,
+		metadataCache: {
+			fileToLinktext: (file) => file.basename,
+			getFileCache: (file) => ({ frontmatter: entries.find((e) => e.file === file)?.note }),
+			on: () => ({}),
+			offref: () => {},
+		},
+		fileManager: { processFrontMatter: async () => {}, trashFile: async () => {} },
+		workspace: { getLeaf: () => ({ openFile: async () => {} }), getActiveFile: () => null, getLeavesOfType: () => [], onLayoutReady: () => {}, requestSaveLayout: () => {} },
+	};
+	const real = new BetterFormPlugin();
+	real.app = fakeApp;
+	real.manifest = { id: "better-form", version: "preview" };
+	real.settings = settings;
+	real.saveData = async () => {};
+	createServices(real);
+	real.index.rebuild();
+	return real;
+}
+
+// Otevřít skutečné modály ze šablony. Kontext musí dodat LibraryModal stejně jako v Obsidianu.
+async function checkLibraryModal(target) {
+	const expected = seedExercises(lang).find((exercise) => exercise.name === "Leg press");
+	const original = seedExercises("en").find((exercise) => exercise.name === "Leg press");
+	entries.find((entry) => entry.note.forma === "exercise" && entry.note.name === original.name).note = original;
+	function checkDetail(library) {
+		const detail = library.querySelector(".bf-exercise");
+		const lists = [...detail.querySelectorAll("section > ol, section > ul")];
+		const sameLines = (list, field) => JSON.stringify([...list.children].map((li) => li.textContent.trim())) ===
+			JSON.stringify(expected[field].split("\n").map((line) => line.replace(/^- /, "")));
+		if (!sameLines(lists[0], "technique") || !sameLines(lists[1], "mistakes")) throw new Error("Wrong exercise instructions: " + lang);
+		if (!detail.textContent.includes(expected.description)) throw new Error("Wrong description language: " + lang);
+		const meta = detail.querySelector(".bf-exercise-meta").textContent;
+		if (!meta.includes("Legpress") || meta.includes("Nožní lis") !== (lang === "cs")) throw new Error("Wrong exercise aliases: " + lang);
+	}
+	add("Forma/Full body.md", {
+		forma: "template", schema: 1, name: "Full body", sport: "strength",
+		blocks: [{ type: "sets", exercise: "[[Leg press]]", sets: 2, reps: 8, kg: 20 }],
+	});
+	const real = previewPlugin();
+	real.openWorkout({ template: real.index.all("template")[0].file });
+	await tick();
+	const name = target.querySelector(".bf-block-name");
+	const reps = target.querySelector(".bf-sets-row[data-row] input");
+	if (name?.textContent.trim() !== "Leg press" || !reps) throw new Error("Missing Leg press in workout");
+	reps.value = "9";
+	reps.dispatchEvent(new Event("input", { bubbles: true }));
+	await tick();
+
+	for (const enabled of [true, false]) {
+		real.settings.modules.research = enabled;
+		name.click();
+		await tick();
+		const library = target.querySelector(".bf-library");
+		const heading = library?.querySelector(".bf-exercise h3");
+		if (heading?.textContent.trim() !== "Leg press" || !heading.getBoundingClientRect().height) throw new Error("Missing Leg press detail");
+		const technique = { en: "Technique", cs: "Provedení", it: "Tecnica" };
+		if (library.querySelector("h4")?.textContent !== technique[lang] || !library.querySelector("ol li")) throw new Error("Missing technique: " + lang);
+		checkDetail(library);
+		if (!library.querySelector(".bf-exercise-muscles dd")?.textContent.trim()) throw new Error("Missing muscles");
+		if (!!library.querySelector(".bf-research") !== enabled) throw new Error("Research visibility");
+
+		library.querySelector(".bf-link-button").click();
+		await tick();
+		[...target.querySelectorAll(".bf-library-item")].find((item) => item.textContent.includes("Leg press")).click();
+		await tick();
+		checkDetail(target.querySelector(".bf-library"));
+		target.querySelector(".bf-library .bf-link-button").click();
+		await tick();
+		const other = [...target.querySelectorAll(".bf-library-item")].find((item) => !item.textContent.includes("Leg press"));
+		if (!other) throw new Error("Missing alternative exercise in the list");
+		other.click();
+		await tick();
+		const next = target.querySelector(".bf-exercise h3")?.textContent.trim();
+		if (!next || !other.textContent.includes(next)) throw new Error("Wrong exercise after navigation");
+		target.querySelector(".bf-library").closest(".modal").querySelector(".modal-close-button").click();
+		await tick();
+		if (target.querySelector(".bf-library") || target.querySelector(".bf-sets-row[data-row] input")?.value !== "9" ||
+			target.querySelector(".bf-block-name")?.textContent.trim() !== "Leg press") throw new Error("Workout changed");
+	}
+	report("OK library modal");
+}
+
 const views = {
+	modal: (target) => checkLibraryModal(target).catch((err) => report("FAIL library modal: " + err.message)),
 	onboarding: (target) => {
 		const initial = onboardingFromSettings(settings);
 		initial.sports.run = true;
@@ -342,27 +436,7 @@ const views = {
 	tabs: (target) => {
 		const report = (text) => (document.getElementById("errors").textContent += `${text}
 `);
-		const files = entries.map((e) => e.file);
-		const vault = {
-			getMarkdownFiles: () => files,
-			getAbstractFileByPath: (path) => files.find((f) => f.path === path) ?? null,
-			read: async () => "",
-			cachedRead: async () => "",
-			on: () => ({}),
-		};
-		const fakeApp = {
-			vault,
-			metadataCache: { getFileCache: (file) => ({ frontmatter: entries.find((e) => e.file === file)?.note }), on: () => ({}), offref: () => {} },
-			fileManager: { processFrontMatter: async () => {}, trashFile: async () => {} },
-			workspace: { getLeaf: () => ({ openFile: async () => {} }), getActiveFile: () => null, getLeavesOfType: () => [], onLayoutReady: () => {}, requestSaveLayout: () => {} },
-		};
-		const real = new BetterFormPlugin();
-		real.app = fakeApp;
-		real.manifest = { id: "better-form", version: "preview" };
-		real.settings = settings;
-		real.saveData = async () => {};
-		createServices(real);
-		real.index.rebuild();
+		const real = previewPlugin();
 		const tab = writable("today");
 		mount(App, { target, context: createContext(real), props: { tab } });
 		const content = () => target.querySelector(".bf-tab-content");

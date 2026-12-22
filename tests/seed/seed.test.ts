@@ -1,15 +1,17 @@
+import { getLanguage, LANGUAGES, setLanguage } from "../../src/i18n";
+import { searchExercises } from "../../src/ui/workout/search";
 import { describe, expect, it } from "vitest";
 import { MUSCLES } from "../../src/model/constants";
 import { parseExercise, parseProgram, parseTemplate } from "../../src/model/parse";
 import { exerciseToFrontmatter, programToFrontmatter, templateToFrontmatter } from "../../src/model/serialize";
 import { seedTemplates, templateNoteBody } from "../../src/seed/templates";
 import { sanitizeFileName } from "../../src/data/paths";
-import { seedExercises } from "../../src/seed/exercises";
+import { builtinExerciseIn, seedExercises } from "../../src/seed/exercises";
 import { EXERCISE_ROWS } from "../../src/seed/exerciseData";
-import { COUCH_TO_5K_SCHEDULE, ROPE_FITNESS, ROPE_START, seedPrograms } from "../../src/seed/programs";
+import { COUCH_TO_5K_SCHEDULE, ROPE_FITNESS, ROPE_START, programDisplayBody, programDisplayName, seedPrograms } from "../../src/seed/programs";
 import { resolveTarget } from "../../src/calc/programs";
 import type { ProgramTarget } from "../../src/model/types";
-import { builtinExercise, bulletLines, missingTexts, withBuiltinTexts } from "../../src/seed/lookup";
+import { builtinExercise, bulletLines, missingTexts, visibleExerciseAliases, withBuiltinTexts } from "../../src/seed/lookup";
 import type { ExerciseNote } from "../../src/model/types";
 import { intervalTotalSeconds, intervalWorkSeconds } from "../../src/calc/programs";
 import { DEFAULT_SETTINGS } from "../../src/settings/settings";
@@ -132,6 +134,47 @@ describe("doplnění textů z vestavěné knihovny", () => {
 		expect(shown.description).toBe(builtinExercise("Kliky")!.description);
 	});
 
+	it("lokalizuje standardní texty pro zobrazení ve všech jazycích", () => {
+		const previous = getLanguage();
+		try {
+			for (const language of LANGUAGES) {
+				setLanguage(language);
+				const target = builtinExerciseIn("leg-press", language)!;
+				for (const source of LANGUAGES) {
+					const note = structuredClone(builtinExerciseIn("leg-press", source)!);
+					const original = structuredClone(note);
+					const { description, technique, mistakes } = target;
+					expect(withBuiltinTexts(note)).toEqual({ ...note, description, technique, mistakes });
+					const custom = { ...note, technique: note.technique + "\n- My adjustment", mistakes: undefined, equipment: note.equipment };
+					expect(withBuiltinTexts(custom)).toEqual({ ...custom, description, mistakes });
+					expect(note).toEqual(original);
+					expect(builtinExerciseIn("leg-press", source)).toEqual(original);
+				}
+			}
+		} finally {
+			setLanguage(previous);
+		}
+	});
+
+	it("filtruje aliasy v detailu a zachová jejich vyhledávání", () => {
+		const previous = getLanguage();
+		const note = { ...builtinExerciseIn("leg-press", "en")!, aliases: ["Legpress", "Nožní lis", "My press"] };
+		try {
+			setLanguage("it");
+			expect(visibleExerciseAliases(note)).toEqual(["Legpress", "My press"]);
+			const row = builtinExerciseIn("lat-pulldown", "en")!;
+			expect(visibleExerciseAliases({ ...row, aliases: [] })).toContain("Lat machine avanti");
+			for (const alias of ["Nožní lis", "Legpress", "My press"]) {
+				expect(searchExercises([withBuiltinTexts(note)], alias, [], 1)[0]?.option.name).toBe(note.name);
+			}
+			setLanguage("cs");
+			expect(visibleExerciseAliases(note)).toContain("Nožní lis");
+			expect(note.aliases).toEqual(["Legpress", "Nožní lis", "My press"]);
+		} finally {
+			setLanguage(previous);
+		}
+	});
+
 	it("vlastní cvik mimo knihovnu zůstane beze změny", () => {
 		const note = bare("Můj speciální cvik");
 		expect(missingTexts(note)).toEqual({});
@@ -145,6 +188,19 @@ describe("doplnění textů z vestavěné knihovny", () => {
 });
 
 describe("předpřipravené programy", () => {
+	it("localizes stock programs in the library and preserves customized notes", () => {
+		const english = seedPrograms("en").find((program) => program.id === "basic-4")!;
+		const italian = seedPrograms("it").find((program) => program.id === "basic-4")!;
+		expect(programDisplayName(english.note, "it")).toBe(italian.note.name);
+		expect(programDisplayName({ ...english.note, name: "Corda per saltare – 1000 salta" }, "it")).toBe("Corda per saltare – 1000 salti");
+		expect(programDisplayBody(english.note, english.description, "it")).toBe(italian.description.trim());
+		const edited = english.description + "\n\nMy notes.";
+		expect(programDisplayBody(english.note, edited, "it")).toBe(edited);
+		const own = { ...english.note, builtin: false };
+		expect(programDisplayName(own, "it")).toBe(english.note.name);
+		expect(programDisplayBody(own, english.description, "it")).toBe(english.description);
+	});
+
 	it("programy ze SPEC 5.7 a vlastní program na kliky a shyby", () => {
 		expect(SEED_PROGRAMS.map((p) => p.note.name)).toEqual([
 			"Základ 4",

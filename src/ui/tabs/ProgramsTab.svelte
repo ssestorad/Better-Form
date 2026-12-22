@@ -10,6 +10,8 @@
 	import { EVIDENCE_LABELS } from "../../model/constants";
 	import { toIsoDate } from "../../model/dates";
 	import { usePlugin } from "../context";
+	import { programDisplayName } from "../../seed/programs";
+	import { exerciseNameIn } from "../../seed/localize";
 	import ProgramCard from "../program/ProgramCard.svelte";
 	import ProgramDetails from "../program/ProgramDetails.svelte";
 
@@ -79,16 +81,16 @@
 		<div class="bf-card">
 			<div class="bf-library-head">
 				<button type="button" class="bf-link-button bf-library-name" onclick={() => void plugin.app.workspace.openLinkText(entry.file.path, "", false)}>
-					{entry.note.name}
+					{programDisplayName(entry.note)}
 				</button>
 				<span class="bf-tag">{status(entry)}</span>
 				<span class="bf-tag" title={t("Program evidence level")}>{EVIDENCE_LABELS[entry.note.evidence]}</span>
 			</div>
 			<div class="bf-muted bf-library-info">
 				{describeDays(entry.note.days)}{entry.note.duration_weeks !== undefined ? tn(entry.note.duration_weeks, [" · {n} week", " · {n} weeks"]) : ""}
-				{#if entry.note.items.length > 0} · {entry.note.items.map((i) => i.exercise).filter((e, i, all) => all.indexOf(e) === i).join(", ")}{/if}
+				{#if entry.note.items.length > 0} · {entry.note.items.map((i) => entry.note.builtin ? exerciseNameIn(i.exercise) : i.exercise).filter((e, i, all) => all.indexOf(e) === i).join(", ")}{/if}
 			</div>
-			<ProgramDetails {entry} />
+			<ProgramDetails {entry} localize />
 			<div class="bf-actions">
 				<button type="button" class="mod-cta" onclick={() => void run(() => plugin.programs.activate(entry, today), t("The program “{note_name}” starts today.", { note_name: entry.note.name }))}>
 					{t("Activate")}
