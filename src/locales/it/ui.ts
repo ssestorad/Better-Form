@@ -795,7 +795,7 @@ export const UI: Dictionary = {
 	"from today": "da oggi",
 	"From today's program": "Dal programma di oggi",
 	"front": "Vista anteriore",
-	"Full": "Pieno",
+	"Full": "Completa",
 	"funded by the manufacturer": "finanziato dal produttore",
 	"g per day": "g al giorno",
 	"g per kg of body weight – upper end of the recommendation (range 1.6–2.2; Morton 2018). Default: 2.": "g per kg di peso corporeo – limite superiore della raccomandazione (intervallo 1.6–2.2; Morton 2018). Impostazione predefinita: 2.",

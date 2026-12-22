@@ -192,6 +192,7 @@ describe("předpřipravené programy", () => {
 		const english = seedPrograms("en").find((program) => program.id === "basic-4")!;
 		const italian = seedPrograms("it").find((program) => program.id === "basic-4")!;
 		expect(programDisplayName(english.note, "it")).toBe(italian.note.name);
+		expect(programDisplayName({ ...english.note, name: "Corda per saltare – 1000 salta" }, "it")).toBe("Corda per saltare – 1000 salti");
 		expect(programDisplayBody(english.note, english.description, "it")).toBe(italian.description.trim());
 		const edited = english.description + "\n\nMy notes.";
 		expect(programDisplayBody(english.note, edited, "it")).toBe(edited);
