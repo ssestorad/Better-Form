@@ -4,6 +4,8 @@
 	import { programOverview } from "../../calc/programText";
 	import type { ProgramEntry } from "../../data/ProgramService";
 	import { getSource, isSourceId } from "../../evidence/sources";
+	import { programDisplayBody } from "../../seed/programs";
+	import { exerciseNameIn } from "../../seed/localize";
 	import { topicsForProgram } from "../../seed/research";
 	import { markdown } from "../actions";
 	import ResearchCard from "../components/ResearchCard.svelte";
@@ -11,15 +13,19 @@
 
 	interface Props {
 		entry: ProgramEntry;
+		localize?: boolean;
 	}
-	let { entry }: Props = $props();
+	let { entry, localize = false }: Props = $props();
 
 	const plugin = usePlugin();
 
 	let open = $state(false);
 	let body = $state<string | null>(null);
 
-	const overview = $derived(open ? programOverview(entry.note) : []);
+	const overview = $derived(open ? programOverview(localize && entry.note.builtin ? { ...entry.note, items: entry.note.items.map((item) => ({
+		...item, exercise: exerciseNameIn(item.exercise),
+		...(item.schedule ? { schedule: item.schedule.map((step) => step.exercise ? { ...step, exercise: exerciseNameIn(step.exercise) } : step) } : {}),
+	})) } : entry.note) : []);
 	const sources = $derived((entry.note.sources ?? []).filter(isSourceId).map(getSource));
 	const topics = $derived(topicsForProgram(entry.note.name));
 
@@ -27,7 +33,8 @@
 		open = (event.currentTarget as HTMLDetailsElement).open;
 		if (open && body === null) {
 			try {
-				body = await plugin.programs.body(entry);
+				const original = await plugin.programs.body(entry);
+				body = localize ? programDisplayBody(entry.note, original) : original;
 			} catch {
 				body = "";
 			}

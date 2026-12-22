@@ -8,7 +8,7 @@ import { seedTemplates, templateNoteBody } from "../../src/seed/templates";
 import { sanitizeFileName } from "../../src/data/paths";
 import { builtinExerciseIn, seedExercises } from "../../src/seed/exercises";
 import { EXERCISE_ROWS } from "../../src/seed/exerciseData";
-import { COUCH_TO_5K_SCHEDULE, ROPE_FITNESS, ROPE_START, seedPrograms } from "../../src/seed/programs";
+import { COUCH_TO_5K_SCHEDULE, ROPE_FITNESS, ROPE_START, programDisplayBody, programDisplayName, seedPrograms } from "../../src/seed/programs";
 import { resolveTarget } from "../../src/calc/programs";
 import type { ProgramTarget } from "../../src/model/types";
 import { builtinExercise, bulletLines, missingTexts, visibleExerciseAliases, withBuiltinTexts } from "../../src/seed/lookup";
@@ -188,6 +188,18 @@ describe("doplnění textů z vestavěné knihovny", () => {
 });
 
 describe("předpřipravené programy", () => {
+	it("localizes stock programs in the library and preserves customized notes", () => {
+		const english = seedPrograms("en").find((program) => program.id === "basic-4")!;
+		const italian = seedPrograms("it").find((program) => program.id === "basic-4")!;
+		expect(programDisplayName(english.note, "it")).toBe(italian.note.name);
+		expect(programDisplayBody(english.note, english.description, "it")).toBe(italian.description.trim());
+		const edited = english.description + "\n\nMy notes.";
+		expect(programDisplayBody(english.note, edited, "it")).toBe(edited);
+		const own = { ...english.note, builtin: false };
+		expect(programDisplayName(own, "it")).toBe(english.note.name);
+		expect(programDisplayBody(own, english.description, "it")).toBe(english.description);
+	});
+
 	it("programy ze SPEC 5.7 a vlastní program na kliky a shyby", () => {
 		expect(SEED_PROGRAMS.map((p) => p.note.name)).toEqual([
 			"Základ 4",
