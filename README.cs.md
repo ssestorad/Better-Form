@@ -5,10 +5,10 @@
 **Tréninkový deník pro [Obsidian](https://obsidian.md), který ukazuje, odkud jeho rady jsou.** Trénink zapíšeš za minutu a ranní check-in za půl minuty. Plugin z nich spočítá připravenost na den, doporučení, plán týdne a doporučený denní příjem – a u každého čísla uvidíš, odkud je.
 
 - **Data zůstávají tvoje.** Každý trénink i den je běžná Markdown poznámka ve tvém vaultu, čitelná i bez pluginu. Offline, bez účtu, telemetrie a reklam.
-- **Rady, které si můžeš ověřit.** Každé doporučení a výpočet ukazuje zdroj a jestli stojí na výzkumu, konsenzu, nebo trenérské praxi – 953 ověřených zdrojů, z toho 30 knih o tréninku a sportovní výživě.
+- **Rady, které si můžeš ověřit.** Každé doporučení a výpočet ukazuje zdroj a jestli stojí na výzkumu, konsenzu, nebo trenérské praxi – 992 ověřených zdrojů, z toho 30 knih o tréninku a sportovní výživě.
 - **Trénink, regenerace a výživa na jednom místě.** Posilovna, kalistenika, kettlebell, běh, plavání a švihadlo; připravenost ze spánku, HRV a tréninkové zátěže; doporučený příjem, který nikdy neklesne pod klidový výdej.
 
-> **Stav:** verze 0.7.0, v katalogu komunitních pluginů, ve vývoji. Běží na počítači i na telefonu (iPhone i Android). Výpočty kryjí automatické testy, v Obsidianu je ale zatím vyzkoušená jen část funkcí – viz [Stav ověření](#stav-ověření). Rozhraní je anglicky a česky.
+> **Stav:** verze 0.7.1, v katalogu komunitních pluginů, ve vývoji. Běží na počítači i na telefonu (iPhone i Android). Výpočty kryjí automatické testy, v Obsidianu je ale zatím vyzkoušená jen část funkcí – viz [Stav ověření](#stav-ověření). Rozhraní je anglicky a česky.
 
 ## Ukázky
 
@@ -54,7 +54,7 @@ Plugin funguje v Obsidianu pro Android i iOS; na telefonu se panel obvykle otev�
 - **Úzký displej:** tabulky a formuláře se přeskládají, aby nic nepřetékalo – název na vlastním řádku, hodnoty pod ním.
 - **Klepnutí místo najetí myší:** kde počítač ukáže doplňující informaci po najetí myší (datum rekordu, podrobnosti řádku tabulky), na telefonu na ni klepni – text se ukáže jako hláška.
 - **Strava** se přihlašuje vložením kódu místo místního serveru, který používá počítač; nastavení tě tím provede. Garmin Connect, Runna i importy ze souboru fungují stejně jako na počítači.
-- **Rychlé odkazy:** Nastavení → Better Form → Rychlé odkazy pro telefon nabízí hotové odkazy `obsidian://better-form?…` (check-in, zápis tréninku nebo šablony, přičtení do denního počítadla, synchronizace) pro zástupce na ploše nebo Zkratky v iOS. Příkazy jdou dát i do mobilní lišty (nastavení Obsidianu → Lišta nástrojů).
+- **Rychlé odkazy:** Nastavení → Better Form → Rychlé odkazy pro telefon nabízí hotové odkazy `obsidian://better-form?…` (check-in, zápis tréninku nebo šablony, přičtení do denního počítadla, synchronizace) pro zástupce na ploše nebo Zkratky v iOS. Příkazy jdou dát i do mobilní lišty (nastavení Obsidianu → Lišta nástrojů). Zkratka pro check-in má tvar `obsidian://better-form?vault=Muj%20trezor&cmd=checkin`. Máš-li uloženou zkratku s `action=`, zkopíruj nový odkaz z nastavení Better Form a nahraď jím ten původní.
 - **Když se obrazovka nedá zobrazit,** uvidíš místo prázdné plochy rámeček s textem chyby – pošli ho autorovi ([issue na GitHubu](https://github.com/ssestorad/Better-Form/issues)), přesně z něj pozná, co selhalo.
 
 ## Co najdeš v sekcích
@@ -65,7 +65,7 @@ Panel má šest sekcí s popiskem: **Dnes, Trénink, Plán, Pokrok, Tělo a Vý�
 
 - **Ranní check-in** do půl minuty – spánek, pocity, chuť trénovat, HRV, klidový tep, váha, kroky, nepovinně tělesné míry. Paprskový graf porovná dnešek s posledními 14 dny.
 - **Připravenost** (0–100) s rozpadem a trendem za 14 dní. Elonga neukazuje rMSSD, a tak bez něj složku HRV zastoupí její Readiness (se štítkem praxe).
-- **Doporučení** – všechna varování zůstávají vidět, ostatní jsou sbalená – se zdůvodněním a zdroji – spánek, HRV, skoky v zátěži, regenerace partií, bolest, deload, cíle, plán týdne, výživa. Třeba naplánovaný běh o víc než 10 % delší než tvůj nejdelší běh za posledních 30 dní dostane upozornění.
+- **Doporučení** – všechna varování zůstávají vidět, ostatní jsou sbalená – se zdůvodněním a zdroji – spánek, HRV, skoky v zátěži, regenerace partií, bolest, deload, cíle, plán týdne, výživa, postupný návrat po pauze. Třeba naplánovaný běh o víc než 10 % delší než tvůj nejdelší běh za posledních 30 dní dostane upozornění a po 14 dnech bez tréninku (jde změnit) ti plugin navrhne začít lehčími a kratšími tréninky a přidávat během 2–4 týdnů.
 - **Deník návyků** – zaškrtni včerejší návyky (alkohol, kofein po 14. hodině, pozdní jídlo, obrazovka před spaním, cestování – seznam jde upravit). Jakmile je za posledních 90 dní aspoň 5 dní s návykem a 5 bez něj, karta ukáže, jak se lišilo další ráno (HRV, klidový tep, spánek, pocity) – souvislost, ne příčina.
 - **Dnešní trénink** – dnešní plán a tréninky v jedné kartě s jedním hlavním tlačítkem; další akce jsou v menu `⋯`.
 - **Dnes ještě** – suplementy k odškrtnutí, výživa na dnešek a řádek s běhy, které čekají na doplnění.
@@ -143,19 +143,20 @@ Každé doporučení a výpočet ukazuje zdroj a štítek důkazů:
 - **konsenzus** – stanoviska odborných společností,
 - **praxe** – zavedená trenérská heuristika bez vlastní studie.
 
-Heuristika se nikdy nevydává za výzkum. Katalog má 953 zdrojů, každý před přidáním ověřený podle původní práce. Knihy mají štítek praxe a u každé je napsané, jak byl obsah ověřen – v textu knihy (hledání v knihovním výtisku), podle obsahu nebo podle popisu vydavatele.
+Heuristika se nikdy nevydává za výzkum. Katalog má 992 zdrojů, každý před přidáním ověřený podle původní práce. Knihy mají štítek praxe a u každé je napsané, jak byl obsah ověřen – v textu knihy (hledání v knihovním výtisku), podle obsahu nebo podle popisu vydavatele.
 
-Karty **Co říká výzkum** shrnují 34 témat – co studie zjistily, co si z toho vzít do tréninku a samotné studie – a karty **Trenérská praxe** dalších 8 z trenérských knih. Najdeš je tam, kde se hodí:
+Karty **Co říká výzkum** shrnují 38 témat – co studie zjistily, co si z toho vzít do tréninku a samotné studie – a karty **Trenérská praxe** dalších 8 z trenérských knih. Najdeš je tam, kde se hodí:
 
 | Kde | Témata |
 |---|---|
-| Detail cviku | objem a frekvence, technika a tempo, pauzy mezi sériemi, samotný cvik (dřep, mrtvý tah, tlaky, přítahy, hýždě, kettlebell, střed těla, rozsah pohybu); u cviků mobility rozcvička a strečink, pohyblivost. Praxe: techniky sérií (drop série, supersety, předvyčerpání…) a tři cesty k síle u cviků v posilovně, progrese s vlastní vahou u kalisteniky, kompenzační cvičení u cviků mobility, planku, bočního vzporu a bird dogu |
+| Detail cviku | objem a frekvence, technika a tempo, pauzy mezi sériemi, samotný cvik (dřep, mrtvý tah, tlaky, přítahy, hýždě, kettlebell, střed těla, rozsah pohybu, skoky); u cviků mobility rozcvička a strečink, pohyblivost. Praxe: techniky sérií (drop série, supersety, předvyčerpání…) a tři cesty k síle u cviků v posilovně, progrese s vlastní vahou u kalisteniky, kompenzační cvičení u cviků mobility, planku, bočního vzporu a bird dogu |
 | Programy | např. Od gauče k 5 km: začátky s během, silový trénink pro běžce, běžecká zranění |
 | Pokrok → Grafy | zátěž a riziko zranění, posilování a zdraví, spánek a trénink, trénink ráno, nebo večer, trénink řízený podle HRV; praxe: zatížení, zotavení a superkompenzace |
 | Pokrok → Běh | běh 80/20, silový trénink pro běžce, posilování a vytrvalost dohromady, HIIT proti klidnému kardiu, běžecká zranění |
 | Výživa | bílkoviny, hubnutí bez ztráty svalů (při cíli „Hubnutí“), kroky a zdraví, alkohol, pitný režim; praxe: energetická dostupnost |
 | Výživa → Knihovna | praxe: nejdřív jídlo, důkazy a kontaminované suplementy (z učebnic sportovní výživy) |
-| Tělo | regenerační metody, trénink při bolesti, menstruační cyklus (při ženském pohlaví v profilu) |
+| Dnes (deník návyků), Plán → Cíle | budování návyků a vytrvání u tréninku |
+| Tělo | regenerační metody (chlad, teplo, masáž, pěnový válec), trénink při bolesti, bolest ramen a zad, návrat po pauze, menstruační cyklus (při ženském pohlaví v profilu) |
 
 ## Import a export
 
@@ -228,7 +229,7 @@ Rozhraní je anglicky a česky. Při prvním spuštění se řídí jazykem Obsi
 
 **Vyzkoušené na telefonu (iPhone i Android):** všechny obrazovky předchozího rozložení se zobrazí (ve verzi 0.6.0 zůstávaly v češtině Dnes, Plán a Suplementy prázdné, opraveno v 0.6.1); synchronizace se Stravou proti skutečnému API, úvodní průvodce, sekce Výživa a knihovna cviků.
 
-**Jen automatickými testy a v náhledu:** sekce Výživa, měsíční a roční souhrn; TCX, FIT a tep či kadence ze souboru, denní data z CSV a historie ze Strong a Hevy (jen na ručně sestavených souborech); tréninková tempa, střídání tréninků A/B/C, nové programy Síla od nuly 3×5 a Kettlebell – Program Minimum a karty Trenérská praxe (jen automatické testy); plán z odkazu na kalendář, cílová tempa v plánu a ladění formy před závodem (automatické testy a náhled); z verze 0.6: moduly, deník návyků, trendová váha a fáze cíle, úpravy běhu, Readiness z Elongy místo HRV, rychlé odkazy, metriky ve vlastní denní poznámce, import z Apple Health a Health Auto Export (jen na ručně sestavených souborech), rozvržení tabulek a formulářů na úzkém displeji (náhled na šířku telefonu); doporučený čas usnutí a modul Menstruační cyklus (jen automatické testy); nové rozložení se šesti sekcemi (automatické testy a náhled na šířku telefonu, v Obsidianu zatím nevyzkoušené).
+**Jen automatickými testy a v náhledu:** sekce Výživa, měsíční a roční souhrn; TCX, FIT a tep či kadence ze souboru, denní data z CSV a historie ze Strong a Hevy (jen na ručně sestavených souborech); tréninková tempa, střídání tréninků A/B/C, nové programy Síla od nuly 3×5 a Kettlebell – Program Minimum a karty Trenérská praxe (jen automatické testy); plán z odkazu na kalendář, cílová tempa v plánu a ladění formy před závodem (automatické testy a náhled); z verze 0.6: moduly, deník návyků, trendová váha a fáze cíle, úpravy běhu, Readiness z Elongy místo HRV, rychlé odkazy, metriky ve vlastní denní poznámce, import z Apple Health a Health Auto Export (jen na ručně sestavených souborech), rozvržení tabulek a formulářů na úzkém displeji (náhled na šířku telefonu); doporučený čas usnutí a modul Menstruační cyklus (jen automatické testy); nové rozložení se šesti sekcemi (automatické testy a náhled na šířku telefonu, v Obsidianu zatím nevyzkoušené); doporučení po tréninkové pauze, nové karty výzkumu, detail cviku otevřený z tréninku a nový tvar rychlých odkazů (automatické testy nebo náhled, v Obsidianu zatím nevyzkoušené).
 
 **Zatím nevyzkoušené:** synchronizace s Garmin Connect proti skutečnému API, plán ze skutečného kalendáře Runny, tréninky `.fit` ve skutečných hodinkách, skutečný export z Apple Health.
 

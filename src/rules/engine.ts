@@ -9,6 +9,7 @@ import { baseline, daysInStatus, hrvBaseline, type BaselineOptions } from "../ca
 import { dailyLoads } from "../calc/load";
 import { recovery, volumeHistory, weeklySets, type Recovery, type VolumeContext } from "../calc/muscleVolume";
 import { assessPain, isOpenPain } from "../calc/pain";
+import { trainingBreak } from "../calc/trainingBreak";
 import type { SessionBest } from "../calc/records";
 import { intensityShare, runSpike } from "../calc/running";
 import { nightMin } from "../calc/sleep";
@@ -171,6 +172,7 @@ export function buildContext(input: ContextInput): RuleContext {
 		plannedMuscles: primaryOf(input.plannedExercises),
 		intensity: intensityShare(workouts, today, 28),
 		pains,
+		trainingBreak: trainingBreak(workouts.map((w) => w.date), today, t.returnBreakDays),
 		checkIn,
 		deload: deloadSignals({
 			lowFormDays: modelReady ? lowFormDays(fitness, t.deloadTsbDays, t.deloadTsbPct) : null,

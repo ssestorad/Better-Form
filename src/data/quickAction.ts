@@ -1,4 +1,4 @@
-// Rychlé akce z odkazu obsidian://better-form?action=… – pro zástupce na ploše telefonu,
+// Rychlé akce z odkazu obsidian://better-form?cmd=… – pro zástupce na ploše telefonu,
 // Zkratky (iOS) a widgety. Jen čtení parametrů; co se pak otevře, rozhoduje plugin.
 // Bez závislosti na Obsidianu.
 
@@ -22,7 +22,7 @@ export function parseQuickAction(params: Readonly<Record<string, string | undefi
 	};
 	const date = text("date");
 	const validDate = date !== undefined && isIsoDate(date) ? date : undefined;
-	switch (text("action")) {
+	switch (params.cmd === undefined ? text("action") : text("cmd")) {
 		case "checkin":
 		case "check-in":
 			return { kind: "checkin", ...(validDate ? { date: validDate } : {}) };

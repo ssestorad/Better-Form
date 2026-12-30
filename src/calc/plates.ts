@@ -55,7 +55,8 @@ export const WARMUP_STEPS: readonly { pct: number; reps: number }[] = [
 	{ pct: 0.8, reps: 2 },
 ];
 
-export const WARMUP_BASIS: Basis = { sourceIds: ["practice"], evidence: "practice" };
+// Konkrétní procenta jsou praxe; zdroje podporují zahřátí dynamickými sériemi s rostoucí zátěží.
+export const WARMUP_BASIS: Basis = { sourceIds: ["practice", "boullosa2026", "mccrary2015"], evidence: "practice" };
 
 export interface WarmupSet {
 	kg: number;

@@ -243,6 +243,28 @@ export const painRule: Rule = {
 	},
 };
 
+/** Po delší pauze postupný návrat. Hranice je heuristika, délka návratu podle Spiering 2023. */
+export const returnAfterBreakRule: Rule = {
+	id: "return_after_break",
+	sources: ["practice", "spiering2023", "barbieri2023", "ardern2016"],
+	evidence: "practice",
+	evaluate(ctx) {
+		const pause = ctx.trainingBreak;
+		if (!pause) return null;
+		return {
+			level: "suggest",
+			title: pause.status === "away" ? t("Back after a break? Start gradually") : t("You're back after a break – build up gradually"),
+			text: t("Start with lighter, shorter workouts and build up over 2–4 weeks. After illness or injury, follow your doctor's or physiotherapist's advice."),
+			reasons: [
+				pause.status === "away"
+					? t("Since your last workout: {v}.", { v: formatDays(pause.breakDays) })
+					: t("Break: {v}, back since {date}.", { v: formatDays(pause.breakDays), date: formatShortDate(pause.returnedOn) }),
+			],
+			action: { label: t("Coming back after a break"), target: "pain" },
+		};
+	},
+};
+
 /** 9. Odlehčený týden při aspoň dvou signálech (SPEC 9.4). */
 export const deloadRule: Rule = {
 	id: "deload",
@@ -420,6 +442,7 @@ export const RULES: Rule[] = [
 	recoveryRule,
 	intensityRule,
 	painRule,
+	returnAfterBreakRule,
 	deloadRule,
 	goalRule,
 	challengeRule,

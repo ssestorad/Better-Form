@@ -10,6 +10,8 @@
 	import { toIsoDate } from "../../model/dates";
 	import type { NormNote } from "../../model/types";
 	import BasisTag from "../components/BasisTag.svelte";
+	import ResearchCard from "../components/ResearchCard.svelte";
+	import { researchTopic } from "../../seed/research";
 	import { usePlugin } from "../context";
 	import { formatCzechDate, formatNumber, formatSeconds, formatShortDate } from "../format";
 	import GoalForm from "../goals/GoalForm.svelte";
@@ -23,6 +25,11 @@
 	const today = $derived.by(() => {
 		void $indexVersion;
 		return toIsoDate(new Date());
+	});
+	// S vypnutými kartami výzkumu nezůstane prázdný rámeček.
+	const habitsResearch = $derived.by(() => {
+		void $settingsVersion;
+		return plugin.moduleOn("research.research") ? (researchTopic("habits_adherence") ?? null) : null;
 	});
 	const goals = $derived.by(() => {
 		void $indexVersion;
@@ -228,6 +235,10 @@
 		{/if}
 	</section>
 {/each}
+
+{#if habitsResearch}
+	<section class="bf-card"><ResearchCard topic={habitsResearch} /></section>
+{/if}
 
 <style>
 	h4,

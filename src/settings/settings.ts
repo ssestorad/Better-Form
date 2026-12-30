@@ -106,6 +106,7 @@ export interface ThresholdSettings {
 	shoeLimitKm: number;
 	painProfessionalLevel: number;
 	painProfessionalDays: number;
+	returnBreakDays: number;
 	eaMinKcalPerKgFfm: number;
 	skillSets: number;
 	skillReps: number;
@@ -248,6 +249,7 @@ export const DEFAULT_THRESHOLDS: ThresholdSettings = {
 	shoeLimitKm: 700,
 	painProfessionalLevel: 4,
 	painProfessionalDays: 7,
+	returnBreakDays: 14,
 	eaMinKcalPerKgFfm: 30,
 	skillSets: 3,
 	skillReps: 8,

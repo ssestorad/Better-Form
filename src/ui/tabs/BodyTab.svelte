@@ -176,6 +176,12 @@
 		void $indexVersion;
 		return cycleState(plugin.index.all("day").map((d) => d.note), toIsoDate(new Date()));
 	});
+	// Výzkum k bolesti a návratu; s vypnutými kartami výzkumu nezůstane prázdný rámeček.
+	const painTopics = $derived.by(() => {
+		void $settingsVersion;
+		if (!plugin.moduleOn("research.research")) return [];
+		return ["shoulder_back", "return_after_break"].flatMap((id) => researchTopic(id) ?? []);
+	});
 	// Výzkum o cyklu je pro ženský profil dostupný i s vypnutým modulem cyklu.
 	const cycleResearch = $derived.by(() => {
 		void $settingsVersion;
@@ -305,6 +311,7 @@
 {:else if view === "pain"}
 <PainCard muscle={pinned} />
 {#if researchTopic("pain_training")}<section class="bf-card"><ResearchCard topic={researchTopic("pain_training")!} /></section>{/if}
+{#each painTopics as topic (topic.id)}<section class="bf-card"><ResearchCard {topic} /></section>{/each}
 {#if !figureOn}
 	{#if researchTopic("recovery_methods")}<section class="bf-card"><ResearchCard topic={researchTopic("recovery_methods")!} /></section>{/if}
 	{#if cycleResearch && !cycleOn}<section class="bf-card"><ResearchCard topic={cycleResearch} /></section>{/if}

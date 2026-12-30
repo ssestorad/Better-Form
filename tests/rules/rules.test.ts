@@ -50,6 +50,7 @@ function ctx(partial: Partial<RuleContext> = {}): RuleContext {
 		plannedMuscles: [],
 		intensity: null,
 		pains: [],
+		trainingBreak: null,
 		checkIn: { recent: null, before: null, worsening: false },
 		deload: { lowForm: false, hrvLow: false, checkInWorse: false, stagnating: false, count: 0, suggest: false, reasons: [] },
 		goals: [],
@@ -132,7 +133,7 @@ describe("engine", () => {
 	});
 
 	it("minimum 11 pravidel ze SPEC, jednoznačná ID", () => {
-		expect(RULES.map((r) => r.id)).toEqual(["sleep", "hrv", "acwr", "monotony", "volume", "recovery", "intensity", "pain", "deload", "goal", "challenge", "plan_load", "plan_hard_days", "nutrition_check", "run_spike"]);
+		expect(RULES.map((r) => r.id)).toEqual(["sleep", "hrv", "acwr", "monotony", "volume", "recovery", "intensity", "pain", "return_after_break", "deload", "goal", "challenge", "plan_load", "plan_hard_days", "nutrition_check", "run_spike"]);
 	});
 
 	it("každé pravidlo má zdroj a štítek, který není silnější než nejslabší zdroj", () => {

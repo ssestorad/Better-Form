@@ -11,6 +11,7 @@
 	import type { WorkoutNote } from "../../model/types";
 	import { exerciseId } from "../../seed/localize";
 	import { icon } from "../actions";
+	import BasisTag from "../components/BasisTag.svelte";
 	import { usePlugin } from "../context";
 	import { formatCzechDate, formatNumber } from "../format";
 
@@ -96,6 +97,13 @@
 	}
 </script>
 
+{#snippet rewardNote()}
+	<p class="bf-muted bf-st-small">
+		{t("Streaks and badges are for motivation only. Research on rewards doesn't show a clear long-term benefit.")}
+		<BasisTag basis={{ sourceIds: ["strohacker2014", "garstang2024", "ma2023"], evidence: "research" }} />
+	</p>
+{/snippet}
+
 {#if showStreaks}
 <section class="bf-card">
 	<h4>{t("Streaks")}</h4>
@@ -117,6 +125,7 @@
 	<p class="bf-muted bf-st-small">
 		{t("Change the weekly goal in the settings. An unfinished week doesn't break the streak; workouts from the daily counter count only on days without another workout. Illness and vacation logged in the weekly plan don't break the streak – the week's goal is lowered instead. Streaks can be turned off in the settings.")}
 	</p>
+	{@render rewardNote()}
 </section>
 {/if}
 
@@ -143,6 +152,7 @@
 		{/each}
 	</div>
 	{/each}
+	{#if !showStreaks}{@render rewardNote()}{/if}
 </section>
 
 {/if}

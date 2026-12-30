@@ -5,10 +5,10 @@
 **A training log for [Obsidian](https://obsidian.md) that shows where its advice comes from.** Log a workout in a minute and a morning check-in in half a minute. The plugin turns them into readiness for the day, recommendations, a weekly plan and a suggested daily intake – and every number comes with its source.
 
 - **Your data stays yours.** Every workout and every day is a plain Markdown note in your vault, readable without the plugin. Offline, no account, no telemetry, no ads.
-- **Advice you can check.** Every recommendation and calculation shows its source and whether it rests on research, consensus or coaching practice – 953 verified sources, including 30 coaching and sports nutrition books.
+- **Advice you can check.** Every recommendation and calculation shows its source and whether it rests on research, consensus or coaching practice – 992 verified sources, including 30 coaching and sports nutrition books.
 - **Training, recovery and nutrition in one place.** Gym, calisthenics, kettlebell, running, swimming and jump rope; readiness from sleep, HRV and training load; a suggested intake that never drops below your resting energy expenditure.
 
-> **Status:** version 0.7.0, in the community plugin directory, in development. It runs on desktop and mobile (iPhone and Android). Calculations are covered by automated tests, but only part of the features has been tried in Obsidian so far – see [Testing status](#testing-status). The interface is in English and Czech.
+> **Status:** version 0.7.1, in the community plugin directory, in development. It runs on desktop and mobile (iPhone and Android). Calculations are covered by automated tests, but only part of the features has been tried in Obsidian so far – see [Testing status](#testing-status). The interface is in English and Czech.
 
 ## Screenshots
 
@@ -54,7 +54,7 @@ The plugin works on Obsidian for Android and iOS; on a phone the panel usually o
 - **Narrow screen:** tables and forms rearrange so nothing overflows – names on their own line, values below.
 - **Tap instead of hover:** where the desktop shows extra information when you hover over something (a record's date, a table row's details), tap it on the phone – the text appears as a notice.
 - **Strava** signs in by pasting a code instead of the local server the desktop uses; the settings walk you through it. Garmin Connect, Runna and imports from a file work the same as on desktop.
-- **Quick links:** Settings → Better Form → Quick links for your phone has ready-made `obsidian://better-form?…` links (check-in, log a workout or a template, add to a daily counter, sync) for a home-screen shortcut or iOS Shortcuts. Commands can also go into the mobile toolbar (Obsidian settings → Toolbar).
+- **Quick links:** Settings → Better Form → Quick links for your phone has ready-made `obsidian://better-form?…` links (check-in, log a workout or a template, add to a daily counter, sync) for a home-screen shortcut or iOS Shortcuts. Commands can also go into the mobile toolbar (Obsidian settings → Toolbar). A check-in shortcut uses `obsidian://better-form?vault=My%20Vault&cmd=checkin`. If you already saved a shortcut with `action=`, copy the updated link from Better Form’s settings and replace the old URL.
 - **If a screen can't be displayed,** you'll see a box with the error text instead of an empty screen – send it to the author ([an issue on GitHub](https://github.com/ssestorad/Better-Form/issues)), it says exactly what failed.
 
 ## What's in each section
@@ -65,7 +65,7 @@ The panel has six sections with a label: **Today, Training, Plan, Progress, Body
 
 - **Morning check-in** in under half a minute – sleep, how you feel, desire to train, HRV, resting heart rate, weight, steps, optionally body measurements. A radar chart compares today with the last 14 days.
 - **Readiness** (0–100) with a breakdown and a 14-day trend. Elonga doesn't show rMSSD, so without it its Readiness score stands in for the HRV part (labeled practice).
-- **Recommendations** – all warnings stay visible, the rest is folded – with their reasons and sources – sleep, HRV, load jumps, muscle recovery, pain, deload, goals, the weekly plan, nutrition. For example, a planned run more than 10 % longer than your longest run of the last 30 days gets a warning.
+- **Recommendations** – all warnings stay visible, the rest is folded – with their reasons and sources – sleep, HRV, load jumps, muscle recovery, pain, deload, goals, the weekly plan, nutrition, a gradual return after a break. For example, a planned run more than 10 % longer than your longest run of the last 30 days gets a warning, and after 14 days without training (adjustable) you get a suggestion to start with lighter, shorter workouts and build up over 2–4 weeks.
 - **Habit journal** – tick yesterday's habits (alcohol, caffeine after 2 pm, late meal, screen before bed, travel – the list is editable). Once there are at least 5 days with and 5 without a habit in the last 90 days, the card shows how your next morning differed (HRV, resting heart rate, sleep, how you feel) – an association, not a cause.
 - **Today's training** – today's plan and workouts in one card with one main button; other actions are in the `⋯` menu.
 - **Still today** – supplements to tick off, today's nutrition and a line for runs waiting to be completed.
@@ -143,19 +143,20 @@ Every recommendation and calculation shows its source and an evidence label:
 - **consensus** – position stands of professional bodies,
 - **practice** – an established coaching heuristic without its own study.
 
-A heuristic is never presented as research. The catalog has 953 sources, each checked against the original publication before it was added. Books are labeled practice, and each says how its content was checked – in the text of the book (search inside a library copy), by its table of contents or by the publisher's description.
+A heuristic is never presented as research. The catalog has 992 sources, each checked against the original publication before it was added. Books are labeled practice, and each says how its content was checked – in the text of the book (search inside a library copy), by its table of contents or by the publisher's description.
 
-**What the research says** cards summarize 34 topics – what the studies found, what to take into training, and the studies themselves – and **Coaching practice** cards summarize 8 more from coaching books. You'll find them where they matter:
+**What the research says** cards summarize 38 topics – what the studies found, what to take into training, and the studies themselves – and **Coaching practice** cards summarize 8 more from coaching books. You'll find them where they matter:
 
 | Where | Topics |
 |---|---|
-| Exercise detail | volume and frequency, technique and tempo, rest between sets, the exercise itself (squat, deadlift, push, pull, glutes, kettlebell, core, range of motion); for mobility exercises warm-up and stretching, flexibility. Practice: set techniques (drop sets, supersets, pre-exhaustion…) and three ways to build strength for gym exercises, bodyweight progressions for calisthenics, compensation exercises for mobility exercises, plank, side plank and bird dog |
+| Exercise detail | volume and frequency, technique and tempo, rest between sets, the exercise itself (squat, deadlift, push, pull, glutes, kettlebell, core, range of motion, jumps); for mobility exercises warm-up and stretching, flexibility. Practice: set techniques (drop sets, supersets, pre-exhaustion…) and three ways to build strength for gym exercises, bodyweight progressions for calisthenics, compensation exercises for mobility exercises, plank, side plank and bird dog |
 | Programs | e.g. Couch to 5K: starting to run, strength training for runners, running injuries |
 | Progress → Charts | training load and injury risk, strength training and health, sleep and training, morning or evening training, HRV-guided training; practice: load, recovery and supercompensation |
 | Progress → Run | 80/20 running, strength training for runners, strength and endurance together, HIIT versus steady cardio, running injuries |
 | Nutrition | protein, losing fat without losing muscle (with the goal "Lose weight"), steps and health, alcohol, hydration; practice: energy availability |
 | Nutrition → Library | practice: food first, evidence and contaminated supplements (from sports nutrition textbooks) |
-| Body | recovery methods, training with pain, the menstrual cycle (when the profile is set to female) |
+| Today (habit journal), Plan → Goals | building habits and sticking with training |
+| Body | recovery methods (cold, heat, massage, foam rolling), training with pain, shoulder and back pain, coming back after a break, the menstrual cycle (when the profile is set to female) |
 
 ## Importing and exporting
 
@@ -228,7 +229,7 @@ The interface is in English and Czech. On first run it follows Obsidian's langua
 
 **Tried on a phone (iPhone and Android):** all screens of the previous layout display (in version 0.6.0 Today, Plan and Supplements stayed empty in Czech, fixed in 0.6.1); Strava sync against the real API, the first-run guide, the Nutrition section and the exercise library.
 
-**Only automated tests and a preview:** the Nutrition section, monthly and yearly summaries; TCX, FIT and heart rate or cadence from a file, daily data from CSV and history from Strong and Hevy (on hand-built files only); training paces, alternating workouts A/B/C, the new programs Novice strength 3×5 and Kettlebell – Program Minimum, and the Coaching practice cards (only automated tests); the plan from a calendar link, target paces in the plan and the race taper (automated tests and a preview); from version 0.6: modules, the habit journal, trend weight and goal phases, run adjustments, Elonga Readiness in place of HRV, quick links, metrics in your daily note, Apple Health and Health Auto Export import (on hand-built files only), the layout of tables and forms on a narrow screen (a preview at phone width); the bedtime suggestion and the menstrual cycle module (automated tests only); the new layout with six sections (automated tests and a preview at phone width, not yet tried in Obsidian).
+**Only automated tests and a preview:** the Nutrition section, monthly and yearly summaries; TCX, FIT and heart rate or cadence from a file, daily data from CSV and history from Strong and Hevy (on hand-built files only); training paces, alternating workouts A/B/C, the new programs Novice strength 3×5 and Kettlebell – Program Minimum, and the Coaching practice cards (only automated tests); the plan from a calendar link, target paces in the plan and the race taper (automated tests and a preview); from version 0.6: modules, the habit journal, trend weight and goal phases, run adjustments, Elonga Readiness in place of HRV, quick links, metrics in your daily note, Apple Health and Health Auto Export import (on hand-built files only), the layout of tables and forms on a narrow screen (a preview at phone width); the bedtime suggestion and the menstrual cycle module (automated tests only); the new layout with six sections (automated tests and a preview at phone width, not yet tried in Obsidian); the suggestion after a training break, the new research cards, the exercise detail opened from a workout and the new form of quick links (automated tests or a preview, not yet tried in Obsidian).
 
 **Not tried yet:** Garmin Connect sync against the real API, the plan from a real Runna calendar, `.fit` workouts on a real watch, a real Apple Health export.
 

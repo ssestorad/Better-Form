@@ -101,6 +101,7 @@ export const THRESHOLD_GROUPS: ThresholdGroup[] = [
 		fields: [
 			{ key: "painProfessionalLevel", label: "Recommend a professional from pain level", unit: "/10", min: 1, max: 10, step: 1 },
 			{ key: "painProfessionalDays", label: "Recommend a professional after", unit: "days without improvement", min: 1, max: 60, step: 1 },
+			{ key: "returnBreakDays", label: "Suggest a gradual return after", unit: "days without training", min: 7, max: 90, step: 1 },
 			{
 				key: "eaMinKcalPerKgFfm",
 				label: "Energy availability – minimum",

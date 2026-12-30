@@ -159,7 +159,7 @@
 					<span>{t("Warm-up: {v}", { v: warmups.map((w) => `${kgText(w.kg)} kg × ${w.reps}`).join(", ") })}</span>
 					<button type="button" disabled={hasWarmup} title={hasWarmup ? t("Warm-up sets are already in the table") : t("Adds warm-up sets to the top of the table")} onclick={addWarmups}>{t("Add")}</button>
 				</div>
-				<span class="bf-hint">{t("Empty bar and 40, 60, 80 % of the working weight – adjust to suit you.")} <BasisTag basis={WARMUP_BASIS} /></span>
+				<span class="bf-hint">{t("Empty bar and 40, 60, 80 % of the working weight – adjust to suit you.")} {t("Stretching isn't a required part of a warm-up.")} <BasisTag basis={WARMUP_BASIS} /></span>
 			{/if}
 		</div>
 	{/if}

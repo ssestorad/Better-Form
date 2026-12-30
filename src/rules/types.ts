@@ -7,6 +7,7 @@ import type { ForecastStatus } from "../calc/goals";
 import type { Baseline } from "../calc/hrv";
 import type { Recovery } from "../calc/muscleVolume";
 import type { PainAssessment } from "../calc/pain";
+import type { TrainingBreak } from "../calc/trainingBreak";
 import type { IntensityShare, RunSpike } from "../calc/running";
 import type { SourceId } from "../evidence/sources";
 import type { EvidenceLevel, MuscleId, PlanIntensity } from "../model/constants";
@@ -113,6 +114,8 @@ export interface RuleContext {
 	intensity: IntensityShare | null;
 	/** Otevřené bolesti s intenzitou nad 0. */
 	pains: PainAssessment[];
+	/** Probíhající pauza v tréninku nebo nedávný návrat z ní. */
+	trainingBreak: TrainingBreak | null;
 	checkIn: CheckInTrend;
 	deload: DeloadSignals;
 	goals: RuleGoal[];

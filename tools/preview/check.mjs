@@ -25,6 +25,8 @@ execFileSync(process.execPath, [path.join(here, "build.mjs")], { stdio: "ignore"
 
 // [pohled, šířka, řádek se souhrnem, který musí ve výpisu být]
 const runs = [
+	["modal", 340, /^OK library modal$/],
+	["modal", 700, /^OK library modal$/],
 	["tabs", 340, /^TABS \d+$/],
 	["tabs", 700, /^TABS \d+$/],
 	["forms", 340, /^FORMS (\d+)\/\1 problems=0$/],

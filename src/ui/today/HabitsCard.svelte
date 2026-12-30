@@ -5,6 +5,8 @@
 	import { addDays } from "../../model/dates";
 	import type { DayNote } from "../../model/types";
 	import BasisTag from "../components/BasisTag.svelte";
+	import ResearchCard from "../components/ResearchCard.svelte";
+	import { researchTopic } from "../../seed/research";
 	import { usePlugin } from "../context";
 
 	let { today, days, compact = false }: { today: string; days: DayNote[]; compact?: boolean } = $props();
@@ -62,6 +64,7 @@
 		<p class="bf-muted bf-hb-small">{t("collecting data ({v} of {v2} days with, {v3} of {v2} without)", { v: collecting.yes, v2: HABIT_MIN_DAYS, v3: collecting.no })}</p>
 	{/if}
 	<p class="bf-muted bf-hb-small">{t("Association, not cause – on the same day other things happen too. Last 90 days.")} <BasisTag basis={HABIT_BASIS} /></p>
+	{#if researchTopic("habits_adherence")}<ResearchCard topic={researchTopic("habits_adherence")!} />{/if}
 {/snippet}
 
 <section class="bf-card bf-hb">
